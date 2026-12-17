@@ -1,0 +1,20 @@
+{
+ "dataset": "ml-32m",
+ "n_items": 84432,
+ "row_order": "identical to items.csv",
+ "als": {
+  "factors": 32,
+  "alpha": 15.0,
+  "reg": 0.1
+ },
+ "blend": {
+  "cf": 1.0,
+  "content": 0.0,
+  "pop": 0.0
+ },
+ "item_confidence": "n_ratings / (n_ratings + 10)",
+ "content_dims": 128,
+ "content_dtype": "int8",
+ "content_scale": 0.9818150997161865,
+ "note": "content takes over only for movies with few ratings; no user-level content term"
+}
