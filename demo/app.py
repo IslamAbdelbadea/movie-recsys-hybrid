@@ -125,8 +125,12 @@ with st.expander("What this model is", expanded=False):
     )
 
 st.caption(
-    "Measured offline on MovieLens 32M, leave-last-out: recall@10 **0.0624** for this model vs **0.0456** "
-    "for most-popular. One top-10 request on one CPU: **p50 14 ms** (fold-in + full-catalogue scoring)."
+    "Measured offline on MovieLens 32M, leave-last-out: recall@10 **0.0624** for the final model "
+    "(CF-ALS alone: 0.0604) vs **0.0456** for most-popular. That is ranking quality over the "
+    "84,432-movie catalogue, not a speed figure. This demo's own top-10 request, one CPU, "
+    "in-process: **p50 14 ms** (ALS fold-in for a new visitor + full-catalogue scoring). The HTTP "
+    "endpoint measures p50 8.02 ms and bare FAISS retrieval p50 3.47 ms because neither pays for "
+    "the fold-in. Every number is labelled in the README."
 )
 st.caption(
     "Data: MovieLens 32M, GroupLens Research (not redistributed; derived artifacts only). "
