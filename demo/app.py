@@ -35,7 +35,7 @@ def movie_table() -> pd.DataFrame:
     )
 
 
-st.set_page_config(page_title="Streamix recommender demo", page_icon="🎬", layout="centered")
+st.set_page_config(page_title="Streamix recommender demo", page_icon="🎬", layout="wide")
 
 st.title("Movie recommender demo")
 st.write(
@@ -103,9 +103,12 @@ st.dataframe(
     width="stretch",
     column_config={
         "#": st.column_config.NumberColumn(width="small"),
+        "Movie": st.column_config.TextColumn(width="medium"),
+        "Genres": st.column_config.TextColumn(width="small"),
         "Ratings": st.column_config.NumberColumn(
             help="How many MovieLens ratings this movie has. Low numbers mean the content signal decides.",
             format="%d",
+            width="small",
         ),
         "Why": st.column_config.TextColumn(width="large"),
     },
