@@ -1,0 +1,28 @@
+{
+ "cold_items_1_to_20_ratings": 61488,
+ "test_cases": 899,
+ "CF-ALS": {
+  "recall@10": 0.0,
+  "recall@100": 0.0,
+  "recall@1000": 0.0,
+  "median_rank_percentile": 0.2797
+ },
+ "ContentOnly": {
+  "recall@10": 0.0,
+  "recall@100": 0.0022,
+  "recall@1000": 0.0122,
+  "median_rank_percentile": 0.443
+ },
+ "MostPopular": {
+  "recall@10": 0.0,
+  "recall@100": 0.0,
+  "recall@1000": 0.0,
+  "median_rank_percentile": 0.4915
+ },
+ "CF+content(cold rule)": {
+  "recall@10": 0.0011,
+  "recall@100": 0.0022,
+  "recall@1000": 0.0122,
+  "median_rank_percentile": 0.443
+ }
+}

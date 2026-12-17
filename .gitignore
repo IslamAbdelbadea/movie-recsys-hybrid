@@ -1,0 +1,30 @@
+# Raw datasets: download from GroupLens, they are not redistributed here.
+data/
+ml-1m/
+ml-32m/
+ml-latest/
+ml-latest-small/
+ratings.csv
+movies.csv
+tags.csv
+links.csv
+
+# Large intermediate matrices and indexes.
+# Regenerate them with the commands in the README; they are ~134 MB.
+*.npy
+*.npz
+*.faiss
+*.pkl
+*.joblib
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/

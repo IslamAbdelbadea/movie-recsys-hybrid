@@ -1,0 +1,22 @@
+{
+ "MostPopular": {
+  "precision@10": 0.0046,
+  "recall@10": 0.0456,
+  "ndcg@10": 0.0225
+ },
+ "CF-ALS": {
+  "precision@10": 0.006,
+  "recall@10": 0.0604,
+  "ndcg@10": 0.0301
+ },
+ "FINAL(CF+content for cold items)": {
+  "precision@10": 0.0062,
+  "recall@10": 0.0624,
+  "ndcg@10": 0.0309
+ },
+ "_meta": {
+  "users": 5000,
+  "split": "leave-last-out, warm items",
+  "seconds": 81.2
+ }
+}

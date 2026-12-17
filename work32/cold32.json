@@ -1,0 +1,22 @@
+{
+ "users": 2000,
+ "coverage_at_10": {
+  "CF-ALS": 0.0279,
+  "ContentOnly": 0.008,
+  "HYBRID-cold-rule": 0.0114
+ },
+ "cold_item_slice": {
+  "cold_item<=5_ratings": {
+   "users": 6,
+   "recall@10": 0.0
+  },
+  "mid_item_6_50": {
+   "users": 17,
+   "recall@10": 0.0
+  },
+  "warm_item_>50": {
+   "users": 1977,
+   "recall@10": 0.0592
+  }
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "n_ratings": 32000204,
+ "n_users": 200948,
+ "n_items": 84432,
+ "ts_min": 789652004,
+ "ts_max": 1697164147,
+ "prep_seconds": 27.2
+}

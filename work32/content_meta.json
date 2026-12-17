@@ -1,0 +1,9 @@
+{
+ "tfidf_vocab": 30000,
+ "lsa_dim": 128,
+ "explained_var": 0.601,
+ "items": 84432,
+ "tmdb_items": 4633,
+ "tagged_items": 48170,
+ "seconds": 18.4
+}

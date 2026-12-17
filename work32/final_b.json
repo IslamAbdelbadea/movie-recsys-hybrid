@@ -1,0 +1,66 @@
+{
+ "20": {
+  "MostPopular": {
+   "precision@10": 0.0035,
+   "recall@10": 0.0355,
+   "ndcg@10": 0.017
+  },
+  "CF-foldin": {
+   "precision@10": 0.0062,
+   "recall@10": 0.0625,
+   "ndcg@10": 0.0318
+  },
+  "ContentOnly": {
+   "precision@10": 0.0009,
+   "recall@10": 0.0085,
+   "ndcg@10": 0.0037
+  },
+  "FINAL(item-only)": {
+   "precision@10": 0.0062,
+   "recall@10": 0.062,
+   "ndcg@10": 0.0319
+  },
+  "FINAL(user+item)": {
+   "precision@10": 0.005,
+   "recall@10": 0.05,
+   "ndcg@10": 0.0227
+  },
+  "_meta": {
+   "users": 2000,
+   "history_per_user": 20,
+   "seconds": 78.2
+  }
+ },
+ "5": {
+  "MostPopular": {
+   "precision@10": 0.0043,
+   "recall@10": 0.043,
+   "ndcg@10": 0.0219
+  },
+  "CF-foldin": {
+   "precision@10": 0.0073,
+   "recall@10": 0.073,
+   "ndcg@10": 0.0321
+  },
+  "ContentOnly": {
+   "precision@10": 0.0015,
+   "recall@10": 0.015,
+   "ndcg@10": 0.0069
+  },
+  "FINAL(item-only)": {
+   "precision@10": 0.0073,
+   "recall@10": 0.073,
+   "ndcg@10": 0.0324
+  },
+  "FINAL(user+item)": {
+   "precision@10": 0.0044,
+   "recall@10": 0.044,
+   "ndcg@10": 0.0202
+  },
+  "_meta": {
+   "users": 2000,
+   "history_per_user": 5,
+   "seconds": 77.9
+  }
+ }
+}

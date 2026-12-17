@@ -1,0 +1,45 @@
+{
+ "MostPopular": {
+  "precision@10": 0.0046,
+  "recall@10": 0.0456,
+  "ndcg@10": 0.0225
+ },
+ "ContentOnly": {
+  "precision@10": 0.001,
+  "recall@10": 0.0098,
+  "ndcg@10": 0.0042
+ },
+ "CF-ALS": {
+  "precision@10": 0.006,
+  "recall@10": 0.0604,
+  "ndcg@10": 0.0301
+ },
+ "HYBRID": {
+  "precision@10": 0.006,
+  "recall@10": 0.0604,
+  "ndcg@10": 0.0301
+ },
+ "HYBRID-75/25": {
+  "precision@10": 0.005,
+  "recall@10": 0.0502,
+  "ndcg@10": 0.0242
+ },
+ "_meta": {
+  "n_test_users": 5000,
+  "n_val_users": 2000,
+  "weights": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "als": {
+   "k": 32,
+   "alpha": 15.0,
+   "reg": 0.1
+  },
+  "n_train_ratings": 31598308,
+  "n_items": 84432,
+  "n_users": 200948,
+  "eval_seconds": 55.5
+ }
+}

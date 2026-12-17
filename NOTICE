@@ -1,0 +1,41 @@
+NOTICE
+======
+
+This repository contains source code plus files derived from the MovieLens 32M
+dataset. The two are licensed differently.
+
+1. Source code
+--------------
+src/, notebooks/ and make_notebook.py are released under the MIT License; see
+LICENSE.
+
+2. MovieLens 32M data (GroupLens Research, University of Minnesota)
+-------------------------------------------------------------------
+Dataset page: https://grouplens.org/datasets/movielens/32m/
+Dataset README and conditions of use:
+https://files.grouplens.org/datasets/movielens/ml-32m-README.html
+
+The raw dataset is NOT redistributed in this repository. Download it from
+GroupLens and point the scripts at it (see README).
+
+Files here that are derived from it:
+
+  artifacts32/items.csv   catalogue built from the dataset's movies.csv
+                          (movieId, title, year, genres, tmdbId) plus counts and
+                          averages computed from its ratings
+                          (n_ratings, mean_rating, popularity)
+  work32/*.json           measured evaluation results computed from the dataset
+  README.md               every number in it comes from those files
+
+GroupLens's conditions apply to the dataset and to data derived from it,
+including the files listed above: they may be used and redistributed only
+under the same conditions, the dataset must be acknowledged in any publication
+that uses it, and permission must be obtained from GroupLens for commercial or
+revenue-bearing use. Read the dataset README linked above for the exact terms;
+where these notes and that page differ, the GroupLens page governs.
+
+If you use this work, cite the dataset:
+
+  F. Maxwell Harper and Joseph A. Konstan. 2015. The MovieLens Datasets:
+  History and Context. ACM Transactions on Interactive Intelligent Systems
+  (TiiS) 5, 4: 19:1-19:19. https://doi.org/10.1145/2827872
