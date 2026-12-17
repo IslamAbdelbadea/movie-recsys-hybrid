@@ -362,5 +362,9 @@ CF-ALS 2.79% | ContentOnly 0.80% | FINAL 1.14% of the 84,432 movies.
   it, and permission from GroupLens for commercial or revenue-bearing use. The exact
   terms are in the dataset README:
   <https://files.grouplens.org/datasets/movielens/ml-32m-README.html>. See also `NOTICE`.
+* **TMDb** — the content features use movie metadata from the TMDB 5000 dataset
+  (keywords, cast, director, overview), matched to MovieLens movies on `tmdbId`.
+  This product uses the TMDB API but is not endorsed or certified by TMDB.
+  <https://www.themoviedb.org/>
 * If you use this work, cite: F. Maxwell Harper and Joseph A. Konstan. 2015. The
   MovieLens Datasets: History and Context. *ACM TiiS* 5, 4: 19:1–19:19.
