@@ -1,9 +1,11 @@
 """Run the demo path offline and print a top-10, plus its latency."""
 import time
+from pathlib import Path
+
 import numpy as np
 from streamix_demo import StreamixDemo
 
-demo = StreamixDemo("demo_artifacts")
+demo = StreamixDemo(Path(__file__).resolve().parent.as_posix())
 history = [(1, 5.0), (260, 4.0), (1196, 5.0), (1210, 5.0), (2571, 4.0), (7153, 5.0)]
 out = demo.recommend(history, k=10)
 print("history:", ", ".join(demo.titles[demo.pos[m]] for m, _ in history))

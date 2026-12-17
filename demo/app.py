@@ -14,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from streamix_demo import StreamixDemo  # noqa: E402
 
-ART = HERE / "demo_artifacts"
+ART = HERE  # model.json, items.csv and the two .npy files sit next to this file
 
 
 @st.cache_resource(show_spinner="Loading the model (once)…")
