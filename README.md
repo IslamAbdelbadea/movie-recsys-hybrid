@@ -131,7 +131,9 @@ is measurably better than not applying it (NDCG 0.1458 vs 0.0914 with the same w
 ### Latency
 
 `artifacts/latency.json` — 300 top-10 requests, 20-item history, full 3,706-movie
-catalog:
+catalog. This is the Part 1 build: scoring is plain numpy in-process, with no FAISS
+index, no HTTP server and no per-user fold-in, so it is not comparable with the
+3.47 / 8.02 / 14 ms figures in Part 2.
 
 | median | p95 | mean | max |
 |---|---|---|---|
@@ -249,11 +251,31 @@ stays in place for the case it was built for: a catalog with no ratings yet.
 ## Retrieval and serving
 
 * FAISS `IndexFlatIP` over the concatenated (CF ‖ content) item space: 84,432 × 160.
-* Retrieval latency, 300 queries, top-10 after removing seen items: **p50 3.47 ms,
-  p95 3.96 ms**.
-* FastAPI `GET /recommend/{user_id}?k=10`, single uvicorn worker, measured over 60 HTTP
-  requests: **p50 8.02 ms, p95 8.68 ms**.
+* **FAISS retrieval alone**: 300 queries, top-10 after removing seen items, with the
+  user vector already known: **p50 3.47 ms, p95 3.96 ms**
+  (`artifacts32/latency_faiss.json`).
+* **The HTTP endpoint**: FastAPI `GET /recommend/{user_id}?k=10`, single uvicorn worker,
+  measured over 60 HTTP requests, so retrieval plus request parsing and JSON:
+  **p50 8.02 ms, p95 8.68 ms** (`artifacts32/latency_http.json`).
+* **The Streamlit demo path**: an ALS fold-in solve for a visitor who has no factors
+  yet, then full-catalogue scoring, in-process: **p50 14 ms** for one top-10 request
+  (`python demo/example.py`). It is slower than the endpoint because the endpoint is
+  asked about a user whose factors already exist.
 * Example response for user 1: L.A. Confidential, Annie Hall, Big Night.
+
+### What each number measures
+
+| Number | What it measures |
+|---|---|
+| recall@10 **0.0604** (CF-ALS) vs **0.0456** (MostPopular) | Offline ranking quality, retrieval only: leave-last-out over the full 84,432-movie catalogue. A quality metric, not a speed figure. |
+| **p50 3.47 ms** | FAISS retrieval alone: one index search over 84,432 x 160 vectors, no HTTP, no fold-in. |
+| **p50 8.02 ms** | The HTTP endpoint end to end: `GET /recommend/{user_id}`, retrieval plus request parsing and JSON, one uvicorn worker. |
+| **p50 14 ms** | The Streamlit demo path: an ALS fold-in for a brand-new visitor plus full-catalogue scoring, in-process. |
+| 1.17 ms (Part 1) | The 1M build: numpy scoring in-process, no FAISS, no HTTP, no fold-in. |
+
+The recall figure and the latency figures answer different questions, so they do not
+conflict: 0.0604 is how good the ranking is, while 3.47, 8.02 and 14 ms are how long
+different serving paths take.
 
 ## Files added
 
